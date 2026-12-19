@@ -70,7 +70,7 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .gb{display:flex;gap:6px;align-items:center;margin:0 4px 8px;font:700 14px system-ui,sans-serif;color:var(--ink)}.gb button{border:0;border-radius:999px;padding:6px 12px;background:var(--head);color:#fff;font:700 12px system-ui,sans-serif;cursor:pointer}.gb .sp{flex:1}
 .pp,.rp{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:0 4px}.rp{opacity:.45;width:100%}.rp.on{opacity:1}
 .tt{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--head);color:#fff;padding:8px 14px;border-radius:999px;font:12px system-ui,sans-serif;z-index:99}
-#lk,#sm{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb{width:100%;max-width:340px;background:var(--paper);color:var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;font:14px system-ui,sans-serif}.lb input{border:1px solid var(--line);border-radius:8px;padding:10px;background:transparent;color:var(--ink);font:inherit}.lb button{border:0;border-radius:999px;padding:10px;background:var(--head);color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer}.lb .sub{font:700 11px system-ui,sans-serif;letter-spacing:1px;color:var(--mute);text-transform:uppercase}#le,#sg{color:#b3402f;font-size:12px}
+#lk,#sm{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb{width:100%;max-width:340px;background:var(--paper);color:var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;font:14px system-ui,sans-serif}.lb input{border:1px solid var(--line);border-radius:8px;padding:10px;background:transparent;color:var(--ink);font:inherit}.lb button{border:0;border-radius:999px;padding:10px;background:var(--head);color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer}.lb .sub{font:700 11px system-ui,sans-serif;letter-spacing:1px;color:var(--mute);text-transform:uppercase}#le,#sg{color:#b3402f;font-size:12px}.lb{max-height:90vh;overflow:auto}.lb textarea{border:1px solid var(--line);border-radius:8px;padding:8px;background:transparent;color:var(--ink);font:12px monospace;height:90px;resize:none}#sy{color:var(--mute);font-size:12px}
 .bk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font:12px system-ui,sans-serif;color:var(--ink)}.bk button,.bk label{border:0;border-radius:999px;padding:7px 12px;background:var(--head);color:#fff;font:700 11px system-ui,sans-serif;cursor:pointer}
 
 .paper.full{min-height:calc(100vh - 120px);min-height:calc(100dvh - 120px);display:flex;flex-direction:column}.paper.full .pg{flex:1;display:flex;flex-direction:column}.paper.full .pg textarea{flex:1;height:auto;min-height:300px}
@@ -99,7 +99,10 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 var MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 var AB=["JAN","FÉV","MAR","AVR","MAI","JUN","JUL","AOÛ","SEP","OCT","NOV","DÉC"];var now=new Date(),Y=now.getFullYear(),M=now.getMonth(),SD=now.getDate(),V="m",DB={},KEY="planner-v2";
 try{DB=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){DB={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+var SH={};
+function sig(v){return JSON.stringify(v,function(a,b){return a=="_u"?undefined:b})}
+for(var k in DB)if(DB[k]&&typeof DB[k]=="object")SH[k]=sig(DB[k]);
+function save(){for(var k in DB){var v=DB[k];if(v&&typeof v=="object"){var c=sig(v);if(SH[k]!==c){SH[k]=c;v._u=Date.now()}}}try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}pushSoon()}
 function cur(){var k=Y+"-"+M;if(!DB[k])DB[k]={w:[],d:[],hl:"",nx:"",todo:[],wish:[],ev:[],sp:[],tr:[],qn:"",st:"",tp:""};return DB[k]}
 function dy(){return dyk(Y,M,SD)}
 function dyk(y,m,d){var k="d-"+y+"-"+m+"-"+d;if(!DB[k])DB[k]={todo:[],ev:[],sp:[],tp:"",qn:"",st:""};return DB[k]}
@@ -132,7 +135,7 @@ function lkSave(){try{if(LK)localStorage.setItem("pl-lock",JSON.stringify(LK));e
 function bio(){try{navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:Uint8Array.from(atob(LK.c),function(c){return c.charCodeAt(0)})}],userVerification:"required",timeout:60000}}).then(function(){var o=document.getElementById("lk");if(o)o.remove()}).catch(function(){})}catch(e){}}
 function showLock(){if(!LK||!LK.h||document.getElementById("lk"))return;var o=document.createElement("div");o.id="lk";o.innerHTML='<div class="lb"><b>🔒 Planner</b><input type="password" id="lp" placeholder="Mot de passe" autocomplete="off"><button id="lu">Déverrouiller</button>'+(LK.c?'<button id="lf">👆 Empreinte ou visage</button>':"")+'<div id="le"></div></div>';document.body.appendChild(o);if(LK.c)bio()}
 function setUI(msg){var o=document.getElementById("sm");if(!o){o=document.createElement("div");o.id="sm";document.body.appendChild(o)}var on=LK&&LK.h;
-o.innerHTML='<div class="lb"><b>⚙ Réglages</b><div class="sub">Verrouillage</div><input type="password" id="np" placeholder="'+(on?"Nouveau mot de passe":"Choisir un mot de passe")+'" autocomplete="off"><button id="sp">'+(on?"Changer":"Activer")+' le mot de passe</button>'+(on?'<button id="sb">'+(LK.c?"Désactiver":"Activer")+' empreinte / visage</button><button id="sr">Retirer le verrouillage</button>':"")+'<div id="sg">'+(msg||"")+'</div><button id="sx">Fermer</button></div>'}
+o.innerHTML='<div class="lb"><b>⚙ Réglages</b><div class="sub">Verrouillage</div><input type="password" id="np" placeholder="'+(on?"Nouveau mot de passe":"Choisir un mot de passe")+'" autocomplete="off"><button id="sp">'+(on?"Changer":"Activer")+' le mot de passe</button>'+(on?'<button id="sb">'+(LK.c?"Désactiver":"Activer")+' empreinte / visage</button><button id="sr">Retirer le verrouillage</button>':"")+syUI()+'<div id="sg">'+(msg||"")+'</div><button id="sx">Fermer</button></div>'}
 document.addEventListener("click",function(e){var t=e.target,a,i;
 if(t.id=="tdy"){Y=now.getFullYear();M=now.getMonth();SD=now.getDate();V="m";render();window.scrollTo(0,0);return}
 if((a=t.dataset.yy)!=null){Y+=+a;render();return}
@@ -149,6 +152,29 @@ if(t.id=="sb"){if(LK.c){LK.c=null;lkSave();setUI("Empreinte désactivée.");retu
 try{navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Planner"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"planner",displayName:"Planner"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}}).then(function(c){LK.c=btoa(String.fromCharCode.apply(null,new Uint8Array(c.rawId)));lkSave();setUI("Empreinte / visage activé.")}).catch(function(){setUI("Impossible sur cet appareil ou ce navigateur.")})}catch(err){setUI("Impossible sur cet appareil ou ce navigateur.")}}});
 document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="lp")document.getElementById("lu").click()});
 document.addEventListener("visibilitychange",function(){if(document.hidden)HT=Date.now();else if(HT&&Date.now()-HT>30000)showLock()});
+var FB=null,FU=null,PT=0,SYNCING=false,SYM="";
+function fbc(){try{return JSON.parse(localStorage.getItem("pl-fbc")||"null")}catch(e){return null}}
+function ld(u){return new Promise(function(ok,ko){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function syMsg(t){SYM=t;var o=document.getElementById("sy");if(o)o.textContent=t}
+async function fbInit(){if(FB)return;var c=fbc();if(!c)throw 0;var b="https://www.gstatic.com/firebasejs/10.12.2/firebase-";await ld(b+"app-compat.js");await ld(b+"auth-compat.js");await ld(b+"firestore-compat.js");firebase.initializeApp(c);FB=firebase;firebase.auth().onAuthStateChanged(function(u){FU=u;if(u){localStorage.setItem("pl-sync","1");syncNow()}if(document.getElementById("sm"))setUI()})}
+async function syncNow(){if(!FU||SYNCING)return;SYNCING=true;syMsg("Synchronisation…");try{var ref=FB.firestore().collection("users").doc(FU.uid),d=await ref.get(),ch=false;
+if(d.exists){var R=JSON.parse(d.data().data||"{}");for(var k in R){var r=R[k];if(!DB[k]||(r._u||0)>(DB[k]._u||0)){DB[k]=r;SH[k]=sig(r);ch=true}}}
+var str=JSON.stringify(DB);if(str.length>900000)throw new Error("big");
+await ref.set({data:str,ts:Date.now()});localStorage.setItem(KEY,str);if(ch)render();
+syMsg("Synchronisé à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))}catch(e){syMsg("Synchronisation impossible"+(e&&e.message=="big"?" (données trop volumineuses).":" (vérifie la connexion et les règles Firestore)."))}SYNCING=false}
+function pushSoon(){if(!FU)return;clearTimeout(PT);PT=setTimeout(syncNow,2500)}
+function syUI(){var h='<div class="sub">Synchronisation</div>';
+if(!fbc())h+='<textarea id="fc" placeholder="Colle ici le bloc firebaseConfig de ton projet Firebase"></textarea><button id="fs">Enregistrer la configuration</button>';
+else if(!FU)h+='<button id="gi">Se connecter avec Google</button><button id="fr">Changer la configuration</button>';
+else h+='<div>Connecté : '+E(FU.email)+'</div><button id="sn">Synchroniser maintenant</button><button id="so">Se déconnecter</button>';
+return h+'<div id="sy">'+SYM+'</div>'}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.id=="fs"){var c={},x,re=/(\w+)\s*:\s*"([^"]*)"/g,v=document.getElementById("fc").value;while(x=re.exec(v))c[x[1]]=x[2];if(!c.apiKey||!c.projectId){syMsg("Configuration invalide : il faut apiKey et projectId.");return}localStorage.setItem("pl-fbc",JSON.stringify(c));syMsg("");setUI("Configuration enregistrée.");return}
+if(t.id=="fr"){localStorage.removeItem("pl-fbc");syMsg("Recharge l’app pour appliquer.");setUI();return}
+if(t.id=="gi"){syMsg("Connexion…");fbInit().then(function(){var p=new firebase.auth.GoogleAuthProvider();return firebase.auth().signInWithPopup(p).catch(function(){return firebase.auth().signInWithRedirect(p)})}).catch(function(er){syMsg("Connexion impossible : "+((er&&er.message)||"vérifie la configuration."))});return}
+if(t.id=="sn"){syncNow();return}
+if(t.id=="so"){firebase.auth().signOut();localStorage.setItem("pl-sync","0");syMsg("");return}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&FU)syncNow()});
 function days(){var o=[];for(var k in DB){var p=k.split("-");if(p[0]!="d"||+p[1]!=Y)continue;o.push({m:+p[2],d:+p[3],v:DB[k]})}o.sort(function(a,b){return a.m-b.m||a.d-b.d});return o}
 function lk(o){return '<button class="lk" data-go="'+o.m+"-"+o.d+'">'+o.d+" "+AB[o.m].toLowerCase()+'.</button>'}
 function agg(v){var h="",pm=-1,D=days();if(v=="id")RC().forEach(function(x){D.push({m:x.m,d:x.d,v:{sp:[[x.a,x.b]],ev:[]}})});D.sort(function(a,b){return a.m-b.m||a.d-b.d});D.forEach(function(o){var it=[];
@@ -203,6 +229,7 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset.l&&V=="m"){var L=dy()[t.dataset.l],n=L.length-1;if(+t.dataset.i>=n-1)setTimeout(render,0)}});
 render();showLock();
+if(fbc()&&localStorage.getItem("pl-sync")=="1")fbInit().catch(function(){});
 </script>
 <script>
 async function doExport(){bkMsg("Préparation…");var name="planner-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",blob=new Blob([JSON.stringify({app:"planner",v:3,db:DB})],{type:"application/json"});
