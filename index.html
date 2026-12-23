@@ -67,6 +67,7 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .sticky:before{content:"📎";position:absolute;top:-8px;left:12px;font-size:22px}
 .um{position:absolute;right:120px;top:-62px;z-index:2;pointer-events:none}
 .pg{padding:6px 2px}
+.vgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vm{min-width:0}.vt{border:0;background:none;font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--blue);padding:0 0 4px;cursor:pointer}.vg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.vg small{text-align:center;font:8px system-ui,sans-serif;color:var(--mute)}.vd{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:9px system-ui,sans-serif;padding:0;cursor:pointer}.vd.td{outline:2px solid var(--ink)}.ec{width:100%;height:22px;padding:0;border:0;background:none}
 #cm{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chp{background:var(--line);border-radius:999px;padding:3px 3px 3px 10px;font:12px system-ui,sans-serif;display:flex;align-items:center}.lb .chp button{background:none;color:var(--mute);padding:0 7px;font-size:15px;border-radius:0}.cadd{display:flex;gap:6px}.cadd input{flex:1;min-width:0}.lb .cadd button{padding:8px 16px}
 .bv{display:flex;gap:6px;margin:4px 0 8px}.bv button{flex:1;border:0;border-radius:999px;padding:7px;background:var(--line);color:var(--ink);font:700 12px system-ui,sans-serif;cursor:pointer}.bv button.on{background:var(--head);color:#fff}
@@ -244,6 +245,18 @@ if(t.id=="tmw"){V="tm";render();window.scrollTo(0,0)}
 else if(a.gox!=null){var q=a.gox.split("-");Y=+q[0];M=+q[1];SD=+q[2];V="m";render();window.scrollTo(0,0)}
 else if(t.id=="cmx")document.getElementById("cm").remove()});
 document.addEventListener("change",function(e){if(e.target.id=="bc"&&e.target.value=="__g"){e.target.selectedIndex=0;catMgr(document.getElementById("bt").value)}});
+function evt(){var m=dy(),n=nrows(m.ev,6),h='<table><tr><th>HEURE ET LIEU</th><th>ÉVÉNEMENT</th><th style="width:34px">🎨</th></tr>';
+for(var i=0;i<n;i++){var r=m.ev[i]||[];h+='<tr><td><input class="in" data-l="ev" data-i="'+i+'" data-c="0" value="'+E(r[0])+'"></td><td><input class="in" data-l="ev" data-i="'+i+'" data-c="1" value="'+E(r[1])+'"></td><td><input type="color" class="ec" data-l="ev" data-i="'+i+'" data-c="2" value="'+(r[2]||"#7f8b8d")+'"></td></tr>'}
+return h+'</table>'}
+function vg(){var h='<div class="vgs">',rc=RC();
+for(var m=0;m<12;m++){var nd=new Date(Y,m+1,0).getDate(),off=(new Date(Y,m,1).getDay()+6)%7,ev={},c,d;
+for(d=1;d<=nd;d++){var o=DB["d-"+Y+"-"+m+"-"+d];if(!o)continue;var col=null;(o.ev||[]).forEach(function(r){if(r&&(r[0]||r[1])&&!col)col=r[2]||"#7f8b8d"});if(!col&&(o.sp||[]).some(function(r){return r&&(r[0]||r[1])}))col="#d98a6a";if(col)ev[d]=col}
+rc.forEach(function(x){if(x.m==m&&!ev[x.d])ev[x.d]="#d98a6a"});
+h+='<div class="vm"><button class="vt" data-go="'+m+'-1">'+MOIS[m]+'</button><div class="vg">'+["L","M","M","J","V","S","D"].map(function(x){return '<small>'+x+'</small>'}).join("");
+for(c=0;c<off;c++)h+='<span></span>';
+for(d=1;d<=nd;d++)h+='<button class="vd'+(Y==now.getFullYear()&&m==now.getMonth()&&d==now.getDate()?" td":"")+'" '+(ev[d]?'style="background:'+ev[d]+';color:#fff" ':"")+'data-go="'+m+'-'+d+'">'+d+'</button>';
+h+='</div></div>'}
+return h+'</div>'}
 function dayBud(){var o=bops(Y,M).filter(function(x){return x.d==SD}),s=bsum(o);
 return '<div class="bdc"><div class="h" style="margin-top:0">Budget du jour</div><div class="bf"><select id="bt"><option value="dep">Dépense</option><option value="rev">Revenu</option></select><select id="bc">'+copts("dep")+'</select><input id="ba" type="number" inputmode="decimal" placeholder="Montant (MAD)"><input id="bn" type="text" placeholder="Note"><button id="bad">Ajouter</button></div>'+o.map(function(x){return opRow(x,0)}).join("")+(o.length?'<div class="op"><span class="oc"><b>Total du jour</b></span><span><b class="rd">'+mad(s[1])+'</b>'+(s[0]?' <b class="gr">+'+mad(s[0])+'</b>':"")+'</span></div>':"")+'</div>'}
 function bud(){var nd=new Date(Y,M+1,0).getDate(),o=bops(Y,M),s=bsum(o),sp=cats(o),cur=(Y==now.getFullYear()&&M==now.getMonth()),el=cur?now.getDate():nd,pm=M?M-1:11,py=M?Y:Y-1,po=bops(py,pm),ps=bsum(po),pp=cats(po),pd={},bd=0,bv=0,d;
@@ -278,12 +291,12 @@ function agg(v){var h="",pm=-1,D=days();if(v=="id")RC().forEach(function(x){D.pu
  it.forEach(function(x){h+='<div class="li">'+lk(o)+'<div class="lt"><small>'+x[0]+'</small>'+E(x[1])+'</div></div>'})});
  return h||'<p class="em">'+(v=="id"?"Aucune date pour l’instant. Les événements et fêtes écrits dans une journée apparaîtront ici.":"Aucune note pour l’instant. Les notes écrites dans une journée apparaîtront ici.")+'</p>'}
 function render(){var yl=document.getElementById("yl");if(yl)yl.textContent=Y;
- var T=[["yg","Objectif annuel"],["yp","Plan annuel"],["id","Dates importantes"],["nt","Notes"],["bd","Budget"]];
+ var T=[["yg","Objectif annuel"],["yp","Plan annuel"],["id","Vue globale"],["nt","Notes"],["bd","Budget"]];
  document.getElementById("tabs").innerHTML='<button class="home" data-v="m" aria-label="Accueil">🏠</button>'+T.map(function(t){return '<button class="'+(V==t[0]?"on":"")+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join("");
  document.getElementById("mt").innerHTML=MOIS.map(function(n,i){return '<button class="'+((V=="m"||V=="bd")&&i==M?"on":"")+'" data-m="'+i+'">'+AB[i]+'</button>'}).join("");
  var P=document.getElementById("paper"),Q=document.getElementById("qn");
  if(V!="m"){P.className="paper"+(V=="yg"||V=="yp"?" full":"");var t=(T.filter(function(x){return x[0]==V})[0]||["","Demain"])[1];
-  P.innerHTML='<div class="pg"><h1>'+t.toUpperCase()+' '+Y+'</h1>'+(V=="id"||V=="nt"?agg(V):V=="bd"?bvs()+(BV=="y"?budY():bud()):V=="tm"?tom():"")+'<textarea style="'+(V=="id"||V=="nt"||V=="bd"||V=="tm"?"display:none":"")+'" data-y="'+V+'" placeholder="Écris ici…">'+E(yr()[V])+'</textarea></div>';Q.innerHTML="";return}
+  P.innerHTML='<div class="pg"><h1>'+t.toUpperCase()+' '+Y+'</h1>'+(V=="id"?vg():V=="nt"?agg(V):V=="bd"?bvs()+(BV=="y"?budY():bud()):V=="tm"?tom():"")+'<textarea style="'+(V=="id"||V=="nt"||V=="bd"||V=="tm"?"display:none":"")+'" data-y="'+V+'" placeholder="Écris ici…">'+E(yr()[V])+'</textarea></div>';Q.innerHTML="";return}
  var m=cur(),nd=new Date(Y,M+1,0).getDate(),c=0,h="";if(SD>nd)SD=nd;var dd=dy();
  h+='<h1>'+MOIS[M].toUpperCase()+'</h1><div class="lab">PLAN DES SEMAINES ET DES JOURS</div><table class="cal"><tr><th>SEM</th>'+["LUN","MAR","MER","JEU","VEN","SAM","DIM"].map(function(x){return '<th>'+x+'</th>'}).join("")+'</tr>';
  var i,off=(new Date(Y,M,1).getDay()+6)%7,cs=[];for(i=0;i<off;i++)cs.push(0);for(i=1;i<=nd;i++)cs.push(i);while(cs.length%7)cs.push(0);for(var r=0;r<cs.length;r+=7){var row=cs.slice(r,r+7),fd=row.filter(function(x){return x})[0],wn=isoW(new Date(Y,M,fd));h+='<tr><td><button class="dot w'+(m.w[wn]?" done":"")+'" data-w="'+wn+'">S'+wn+'</button></td>';row.forEach(function(x){h+=x?'<td><button class="dot'+(m.d[x-1]?" done":"")+(x==SD?" sel":"")+'" data-d="'+(x-1)+'">'+x+'</button></td>':'<td></td>'});h+='</tr>'}
@@ -294,7 +307,7 @@ function render(){var yl=document.getElementById("yl");if(yl)yl.textContent=Y;
  h+='<div class="h" style="margin-top:0">Liste de tâches</div><div style="position:relative">'+lst("todo",12)+'</div>';
  
  h+='</div><div class="col">';
- h+='<div class="h">Événements intéressants</div>'+tbl("ev","HEURE ET LIEU","ÉVÉNEMENT",6);
+ h+='<div class="h">Événements intéressants</div>'+evt();
  h+='<div class="tape"><textarea class="in" data-f="tp" placeholder="À voir : ...">'+E(dd.tp)+'</textarea></div>';
  h+='<div class="h">Fêtes et anniversaires</div>'+spt();
  h+='</div></div>';
