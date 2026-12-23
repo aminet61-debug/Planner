@@ -332,7 +332,7 @@ function agg(v,mo){var h="",pm=-1,D=days();if(mo>=0)D=D.filter(function(o){retur
  it.forEach(function(x){h+='<div class="li">'+lk(o)+'<div class="lt"><small>'+x[0]+'</small>'+E(x[1])+'</div></div>'})});
  return h||'<p class="em">'+(v=="id"?"Aucune date pour l’instant. Les événements et fêtes écrits dans une journée apparaîtront ici.":"Aucune note pour l’instant. Les notes écrites dans une journée apparaîtront ici.")+'</p>'}
 function render(){if(V!="sw")WO=0;var yl=document.getElementById("yl");if(yl)yl.textContent=Y;
- var T=[["yg","Objectif"],["yp","Plan"],["id","Vue globale"],["nt","Listes"],["bd","Budget"]];
+ var T=[["yg","Objectif"],["yp","Plan"],["id","Vue globale"],["nt","Suivi"],["bd","Budget"]];
  document.getElementById("tabs").innerHTML='<button class="home" data-v="m" aria-label="Accueil">🏠</button>'+T.map(function(t){return '<button class="'+(V==t[0]?"on":"")+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join("");
  document.getElementById("mt").innerHTML=MOIS.map(function(n,i){return '<button class="'+((V=="m"||V=="bd"||V=="yg"||V=="yp"||V=="nt")&&i==M?"on":"")+'" data-m="'+i+'">'+AB[i]+'</button>'}).join("");
  var P=document.getElementById("paper"),Q=document.getElementById("qn");
