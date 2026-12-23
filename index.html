@@ -67,7 +67,8 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .sticky:before{content:"📎";position:absolute;top:-8px;left:12px;font-size:22px}
 .um{position:absolute;right:120px;top:-62px;z-index:2;pointer-events:none}
 .pg{padding:6px 2px}
-.vgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vm{min-width:0}.vt{border:0;background:none;font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--blue);padding:0 0 4px;cursor:pointer}.vg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.vg small{text-align:center;font:8px system-ui,sans-serif;color:var(--mute)}.vd{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:9px system-ui,sans-serif;padding:0;cursor:pointer}.vd.td{outline:2px solid var(--ink)}.ec{width:100%;height:22px;padding:0;border:0;background:none}
+.tabs button{flex:1 1 0;min-width:0;white-space:nowrap;letter-spacing:0;padding:8px 2px 14px;font-size:clamp(7px,2.05vw,9px);text-align:center;display:flex;align-items:flex-end;justify-content:center}
+.vgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vm{min-width:0}.vt{border:0;background:none;font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--blue);padding:0 0 4px;cursor:pointer}.vg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.vg small{text-align:center;font:8px system-ui,sans-serif;color:var(--mute)}.vd{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:9px system-ui,sans-serif;padding:0;cursor:pointer}.vd.td{outline:2px solid var(--ink)}.ec{width:18px;height:18px;padding:0;border:0;background:none;display:block;margin:auto}.ec::-webkit-color-swatch-wrapper{padding:0}.ec::-webkit-color-swatch{border:0;border-radius:50%}.sticky.sk2{position:relative;right:auto;top:auto;width:100%;margin:14px 0 0;transform:rotate(2deg)}
 #cm{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chp{background:var(--line);border-radius:999px;padding:3px 3px 3px 10px;font:12px system-ui,sans-serif;display:flex;align-items:center}.lb .chp button{background:none;color:var(--mute);padding:0 7px;font-size:15px;border-radius:0}.cadd{display:flex;gap:6px}.cadd input{flex:1;min-width:0}.lb .cadd button{padding:8px 16px}
 .bv{display:flex;gap:6px;margin:4px 0 8px}.bv button{flex:1;border:0;border-radius:999px;padding:7px;background:var(--line);color:var(--ink);font:700 12px system-ui,sans-serif;cursor:pointer}.bv button.on{background:var(--head);color:#fff}
@@ -141,9 +142,9 @@ try{await dl.save({filename:"planner-sauvegarde-"+new Date().toISOString().slice
 document.addEventListener("change",function(e){var t=e.target;if(t.id!="bki")return;var f=t.files[0];t.value="";if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!="planner"||!o.db)throw 0;for(var k in o.db)DB[k]=o.db[k];save();render();bkMsg("Contenu importé.")}catch(e){bkMsg("Fichier invalide ou impossible à importer.")}};r.readAsText(f)});
 function toast(t){var o=document.createElement("div");o.className="tt";o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},2200)}
 function RC(){if(!DB.rec)DB.rec={l:[]};return DB.rec.l}
-function spt(){var m=dy(),n=nrows(m.sp,5),h='<table><tr><th>DATE</th><th>OCCASION</th><th style="width:30px">↻</th></tr>';
-for(var i=0;i<n;i++){var r=m.sp[i]||[];h+='<tr><td><input class="in" data-l="sp" data-i="'+i+'" data-c="0" value="'+E(r[0])+'"></td><td><input class="in" data-l="sp" data-i="'+i+'" data-c="1" value="'+E(r[1])+'"></td><td>'+((r[0]||r[1])?'<button class="rp" data-rp="'+i+'" title="Répéter chaque année">↻</button>':"")+'</td></tr>'}
-RC().forEach(function(x,j){if(x.m==M&&x.d==SD)h+='<tr><td><input class="in" data-rc="'+j+'" data-c="0" value="'+E(x.a)+'"></td><td><input class="in" data-rc="'+j+'" data-c="1" value="'+E(x.b)+'"></td><td><button class="rp on" data-ru="'+j+'" title="Ne plus répéter">↻</button></td></tr>'});
+function spt(){var m=dy(),n=nrows(m.sp,3),h='<table><tr><th>DATE</th><th>OCCASION</th></tr>';
+for(var i=0;i<n;i++){var r=m.sp[i]||[];h+='<tr><td><input class="in" data-l="sp" data-i="'+i+'" data-c="0" value="'+E(r[0])+'"></td><td><input class="in" data-l="sp" data-i="'+i+'" data-c="1" value="'+E(r[1])+'"></td></tr>'}
+RC().forEach(function(x,j){if(x.m==M&&x.d==SD)h+='<tr><td><input class="in" data-rc="'+j+'" data-c="0" value="'+E(x.a)+'"></td><td><input class="in" data-rc="'+j+'" data-c="1" value="'+E(x.b)+'"></td></tr>'});
 return h+'</table>'}
 var LK=null,HT=0;try{LK=JSON.parse(localStorage.getItem("pl-lock")||"null")}catch(e){}
 function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
@@ -245,7 +246,7 @@ if(t.id=="tmw"){V="tm";render();window.scrollTo(0,0)}
 else if(a.gox!=null){var q=a.gox.split("-");Y=+q[0];M=+q[1];SD=+q[2];V="m";render();window.scrollTo(0,0)}
 else if(t.id=="cmx")document.getElementById("cm").remove()});
 document.addEventListener("change",function(e){if(e.target.id=="bc"&&e.target.value=="__g"){e.target.selectedIndex=0;catMgr(document.getElementById("bt").value)}});
-function evt(){var m=dy(),n=nrows(m.ev,6),h='<table><tr><th>HEURE ET LIEU</th><th>ÉVÉNEMENT</th><th style="width:34px">🎨</th></tr>';
+function evt(){var m=dy(),n=nrows(m.ev,6),h='<table><tr><th>HEURE ET LIEU</th><th>ÉVÉNEMENT</th><th style="width:22px;padding:0">🎨</th></tr>';
 for(var i=0;i<n;i++){var r=m.ev[i]||[];h+='<tr><td><input class="in" data-l="ev" data-i="'+i+'" data-c="0" value="'+E(r[0])+'"></td><td><input class="in" data-l="ev" data-i="'+i+'" data-c="1" value="'+E(r[1])+'"></td><td><input type="color" class="ec" data-l="ev" data-i="'+i+'" data-c="2" value="'+(r[2]||"#7f8b8d")+'"></td></tr>'}
 return h+'</table>'}
 function vg(){var h='<div class="vgs">',rc=RC();
@@ -314,11 +315,11 @@ function render(){var yl=document.getElementById("yl");if(yl)yl.textContent=Y;
  h+='</div><div class="col">';
  h+='<div class="h">Événements intéressants</div>'+evt();
  h+='<div class="tape"><textarea class="in" data-f="tp" placeholder="À voir : ...">'+E(dd.tp)+'</textarea></div>';
- h+='<div class="h">Fêtes et anniversaires</div>'+spt();
+ h+='<div class="h">Fêtes et anniversaires</div>'+spt()+'<div class="sticky sk2"><textarea data-f="st">'+E(dd.st)+'</textarea></div>';
  h+='</div></div>';
  
  P.className="paper";P.innerHTML=h;
- Q.innerHTML='<div class="qn"><div class="sticky"><textarea data-f="st">'+E(dd.st)+'</textarea></div><div class="qt">NOTE RAPIDE</div><textarea data-f="qn">'+E(dd.qn)+'</textarea></div>'+dayBud();
+ Q.innerHTML='<div class="qn"><div class="qt">NOTE RAPIDE</div><textarea data-f="qn">'+E(dd.qn)+'</textarea></div>'+dayBud();
 }
 document.addEventListener("click",function(e){
  var t=e.target,m=cur(),a;
