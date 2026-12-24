@@ -67,6 +67,12 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .sticky:before{content:"📎";position:absolute;top:-8px;left:12px;font-size:22px}
 .um{position:absolute;right:120px;top:-62px;z-index:2;pointer-events:none}
 .pg{padding:6px 2px}
+#hmo{position:fixed;inset:0;z-index:210;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .hmg{max-height:none;overflow:visible}.lb .hh,.lb .hl{background:none;color:var(--ink);padding:0;border-radius:6px}.lb .hh{font-size:18px}.lb .hl{font:11px system-ui,sans-serif;text-align:left;color:var(--mute)}
+.hmg{display:grid;gap:4px;align-items:center;text-align:center;max-height:58vh;overflow:auto}.hh{font-size:18px}.hl{font:11px system-ui,sans-serif;text-align:left;color:var(--mute)}
+.lb .hcell{width:100%;max-width:32px;aspect-ratio:1;padding:0;border-radius:6px;background:var(--line);color:#fff;font:13px system-ui,sans-serif;margin:auto}.lb .hcell.on{background:#3d8a5f}.hcell.off{display:block;width:100%;max-width:32px;aspect-ratio:1;margin:auto;border-radius:6px;background:var(--line);opacity:.15}.lb .hmb{padding:4px 12px;font-size:11px}.lb input[type=color]{height:36px;padding:2px}
+.mb{border:0;background:none;padding:0 2px;font-size:13px;cursor:pointer}.lb .mb{background:none;padding:0 6px;border-radius:0;font-size:16px}
+#em{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .vd{aspect-ratio:1;padding:0;border-radius:50%;background:transparent;color:var(--ink);font:12px system-ui,sans-serif}.lb .vd.ems{background:var(--teal);color:#fff}.lb .vg{gap:4px}.lb .ct button{padding:6px 16px}
+.hdv{display:flex;gap:4px;margin:2px 0 8px 30px}.lb .hdc{width:24px;height:24px;padding:0;border-radius:50%;background:var(--line);color:var(--ink);font:11px system-ui,sans-serif}.lb .hdc.on{background:var(--teal);color:#fff}.hr.off{opacity:.55}.ck0{width:22px;height:22px;flex:none}.hc.off{opacity:.15}
 .pg .bv.ch{flex-wrap:wrap;overflow:visible}.pg .bv.ch button{flex:1 1 28%;padding:8px 4px;font-size:11px}
 #pm{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb label{display:flex;flex-direction:column;gap:4px;font:12px system-ui,sans-serif;color:var(--mute)}#pd{font:13px system-ui,sans-serif;color:var(--ink)}
 .bv.ch{overflow-x:auto;scrollbar-width:none}.bv.ch button{flex:0 0 auto;padding:7px 12px;font-size:11px}
@@ -245,20 +251,20 @@ o.innerHTML='<div class="lb"><b>'+(t=="rev"?"Catégories de revenus":"Catégorie
 function tom(){var n=new Date();n.setDate(n.getDate()+1);var y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),o=DB["d-"+y+"-"+m+"-"+d]||{},T0=new Date(),z=DB["d-"+T0.getFullYear()+"-"+T0.getMonth()+"-"+T0.getDate()]||{};
 function fl(a){return (a||[]).filter(function(r){return r&&(r[0]||r[1])})}
 function jn(r){return E((r[0]||"")+(r[0]&&r[1]?" · ":"")+(r[1]||""))}
-var td=fl(o.todo).filter(function(r){return !r[1]}),ev=fl(o.ev),sp=fl(o.sp).map(function(r){return [r[0],r[1]]}),rest=fl(z.todo).filter(function(r){return !r[1]}),qn=o.qn&&o.qn.trim();
+var hbs=hl().filter(function(h){return hs(h,n)}),td=fl(o.todo).filter(function(r){return !r[1]}),ev=fl(o.ev),sp=fl(o.sp).map(function(r){return [r[0],r[1]]}),rest=fl(z.todo).filter(function(r){return !r[1]}),qn=o.qn&&o.qn.trim();
 RC().forEach(function(x){if(x.m==m&&x.d==d)sp.push([x.a,x.b])});
 function sec(t,a,f){return a.length?'<div class="h">'+t+'</div>'+a.map(function(r){return '<div class="op"><span class="oc">'+f(r)+'</span></div>'}).join(""):""}
-var h='<div class="lab">'+n.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).toUpperCase()+'</div>'+sec("À faire",td,function(r){return E(r[0])})+sec("Événements",ev,jn)+sec("Fêtes et anniversaires",sp,jn);
+var h='<div class="lab">'+n.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).toUpperCase()+'</div>'+sec("À faire",td,function(r){return E(r[0])})+sec("Événements",ev,jn)+sec("Fêtes et anniversaires",sp,jn)+sec("Habitudes",hbs,function(r){return r.e+" "+E(r.n)});
 if(qn)h+='<div class="h">Note</div><div class="op"><span class="oc" style="white-space:pre-wrap">'+E(o.qn)+'</span></div>';
-if(!td.length&&!ev.length&&!sp.length&&!qn)h+='<p class="em">Rien de prévu pour demain.</p>';
+if(!td.length&&!ev.length&&!sp.length&&!hbs.length&&!qn)h+='<p class="em">Rien de prévu pour demain.</p>';
 return h+sec("Encore à faire aujourd’hui",rest,function(r){return E(r[0])})+'<button class="lk" style="width:auto;padding:8px 14px;margin-top:12px" data-gox="'+y+"-"+m+"-"+d+'">Ouvrir la journée de demain</button>'}
 document.addEventListener("click",function(e){var t=e.target,a=t.dataset;
 if(t.id=="tmw"){V="tm";render();window.scrollTo(0,0)}
 else if(a.gox!=null){var q=a.gox.split("-");Y=+q[0];M=+q[1];SD=+q[2];V="m";render();window.scrollTo(0,0)}
 else if(t.id=="cmx")document.getElementById("cm").remove()});
 document.addEventListener("change",function(e){if(e.target.id=="bc"&&e.target.value=="__g"){e.target.selectedIndex=0;catMgr(document.getElementById("bt").value)}});
-function evt(){var m=dy(),n=nrows(m.ev,6),h='<table><tr><th>HEURE ET LIEU</th><th>ÉVÉNEMENT</th><th style="width:22px;padding:0">🎨</th></tr>';
-for(var i=0;i<n;i++){var r=m.ev[i]||[];h+='<tr><td><input class="in" data-l="ev" data-i="'+i+'" data-c="0" value="'+E(r[0])+'"></td><td><input class="in" data-l="ev" data-i="'+i+'" data-c="1" value="'+E(r[1])+'"></td><td><input type="color" class="ec" data-l="ev" data-i="'+i+'" data-c="2" value="'+(r[2]||"#7f8b8d")+'"></td></tr>'}
+function evt(){var m=dy(),n=nrows(m.ev,6),h='<table><tr><th>HEURE ET LIEU</th><th>ÉVÉNEMENT</th><th style="width:22px;padding:0">🎨</th><th style="width:22px;padding:0"></th></tr>';
+for(var i=0;i<n;i++){var r=m.ev[i]||[];h+='<tr><td><input class="in" data-l="ev" data-i="'+i+'" data-c="0" value="'+E(r[0])+'"></td><td><input class="in" data-l="ev" data-i="'+i+'" data-c="1" value="'+E(r[1])+'"></td><td><input type="color" class="ec" data-l="ev" data-i="'+i+'" data-c="2" value="'+(r[2]||"#7f8b8d")+'"></td><td>'+((r[0]||r[1])?'<button class="mb" data-em="'+i+'" title="Plusieurs jours">📅</button>':"")+'</td></tr>'}
 return h+'</table>'}
 function vg(){var h='<div class="vgs">',rc=RC();
 for(var m=0;m<12;m++){var nd=new Date(Y,m+1,0).getDate(),off=(new Date(Y,m,1).getDay()+6)%7,ev={},c,d;
@@ -309,26 +315,28 @@ else if(a.dx!=null){q=a.dx.split("|");o=DB[q[0]];if(o){var f=q[1]=="td"?"todo":q
 function hl(){return DB.hab?DB.hab.l:[{id:"h1",n:"Eau",e:"💧"},{id:"h2",n:"Sport",e:"🏃"},{id:"h3",n:"Lecture",e:"📖"},{id:"h4",n:"Sommeil",e:"😴"},{id:"h5",n:"Méditation",e:"🧘"}]}
 function hw(){if(!DB.hab)DB.hab={l:hl()};return DB.hab.l}
 function hd(dt,id){var o=DB["d-"+dt.getFullYear()+"-"+dt.getMonth()+"-"+dt.getDate()];return !!(o&&o.hb&&o.hb[id])}
-function hall2(y,m,d){var o=DB["d-"+y+"-"+m+"-"+d];return !!(o&&hl().length&&hl().every(function(h){return o.hb&&o.hb[h.id]}))}
+function hall2(y,m,d){var o=DB["d-"+y+"-"+m+"-"+d],dt=new Date(y,m,d),S=hl().filter(function(h){return hs(h,dt)});return !!(o&&S.length&&S.every(function(h){return o.hb&&o.hb[h.id]}))}
 function hperf(dt,H){return H.length&&H.every(function(h){return hd(dt,h.id)})}
-function hrate(st,en,H){var n=0,t=0;for(var d=new Date(st);d<=en;d.setDate(d.getDate()+1)){t+=H.length;H.forEach(function(h){if(hd(d,h.id))n++})}return t?Math.round(n/t*100):null}
 function hbtn(){var c=dy().hb||{},n=0;hl().forEach(function(h){if(c[h.id])n++});return '<button class="hbtn" id="hopen">Tracking</button>'}
-function hmod(){var o=document.getElementById("hm");if(!o){o=document.createElement("div");o.id="hm";document.body.appendChild(o)}var c=dy().hb||{};
-o.innerHTML='<div class="lb"><b>Tracking · '+SD+' '+AB[M].toLowerCase()+'.</b>'+hl().map(function(h){return '<div class="hr"><button class="ck" data-ht="'+h.id+'">'+(c[h.id]?"✓":"")+'</button><span>'+h.e+'</span><input class="hin" data-hn="'+h.id+'" value="'+E(h.n)+'"><button class="x2" data-hx="'+h.id+'">×</button></div>'}).join("")+'<div class="cadd"><input id="hne" type="text" placeholder="😀" style="max-width:48px;text-align:center"><input id="hnn" type="text" placeholder="Nouvelle habitude"><button data-ha="1">+</button></div><button id="hcl">Fermer</button></div>'}
+function hs(h,dt){return !h.dy||!h.dy.length||h.dy.indexOf((dt.getDay()+6)%7)>=0}
+function hrate(st,en,H){var n=0,t=0;for(var d=new Date(st);d<=en;d.setDate(d.getDate()+1))H.forEach(function(h){if(hs(h,d)){t++;if(hd(d,h.id))n++}});return t?Math.round(n/t*100):null}
+function hmod(){var o=document.getElementById("hm");if(!o){o=document.createElement("div");o.id="hm";document.body.appendChild(o)}var c=dy().hb||{},dt=new Date(Y,M,SD);
+o.innerHTML='<div class="lb"><div class="ct"><b>Tracking · '+SD+' '+AB[M].toLowerCase()+'.</b><button class="hmb" data-hmo="1">📆 Mois</button></div>'+hl().map(function(h){var on=hs(h,dt),dv=h.dy&&h.dy.length?h.dy:[0,1,2,3,4,5,6];return '<div class="hr'+(on?"":" off")+'">'+(on?'<button class="ck" data-ht="'+h.id+'">'+(c[h.id]?"✓":"")+'</button>':'<span class="ck0"></span>')+'<span>'+h.e+'</span><input class="hin" data-hn="'+h.id+'" value="'+E(h.n)+'"><button class="mb" data-he="'+h.id+'" title="Jours">📅</button><button class="x2" data-hx="'+h.id+'">×</button></div>'+(HX==h.id?'<div class="hdv">'+["L","M","M","J","V","S","D"].map(function(l,i){return '<button class="hdc'+(dv.indexOf(i)>=0?" on":"")+'" data-hd="'+h.id+'|'+i+'">'+l+'</button>'}).join("")+'</div>':"")}).join("")+'<div class="cadd"><input id="hne" type="text" placeholder="😀" style="max-width:48px;text-align:center"><input id="hnn" type="text" placeholder="Nouvelle habitude"><button data-ha="1">+</button></div><div class="em">Les jours en couleur sont ceux où l’habitude est prévue.</div><button id="hcl">Fermer</button></div>'}
 function hab(){var mo=BW.nt=="m",td=new Date(),t0=new Date(td.getFullYear(),td.getMonth(),td.getDate()),st=mo?new Date(Y,M,1):new Date(Y,0,1),en=mo?new Date(Y,M+1,0):new Date(Y,11,31),L=[],H=hl();
 if(en>t0)en=t0;for(var d=new Date(st);d<=en;d.setDate(d.getDate()+1))L.push(new Date(d));
 if(!L.length||!H.length)return '<p class="em">Aucune donnée pour cette période.</p>';
-var tot=0,rows=H.map(function(h){var n=0;L.forEach(function(x){if(hd(x,h.id))n++});tot+=n;
-var c=0,x=new Date(t0);if(!hd(x,h.id))x.setDate(x.getDate()-1);while(hd(x,h.id)&&c<400){c++;x.setDate(x.getDate()-1)}
-var b=0,r=0;for(var y2=new Date(Y,0,1),e2=new Date(Math.min(new Date(Y,11,31),t0));y2<=e2;y2.setDate(y2.getDate()+1)){if(hd(y2,h.id)){r++;if(r>b)b=r}else r=0}
-return {h:h,n:n,p:Math.round(n/L.length*100),c:c,b:b}});
-var pf=0,wd=[0,0,0,0,0,0,0],wt=[0,0,0,0,0,0,0];
-L.forEach(function(x){var n=0;H.forEach(function(h){if(hd(x,h.id))n++});var w=(x.getDay()+6)%7;wd[w]+=n;wt[w]+=H.length;if(n==H.length)pf++});
-var cr=Math.round(tot/(H.length*L.length)*100),pr=hrate(mo?new Date(Y,M-1,1):new Date(Y-1,0,1),mo?new Date(Y,M,0):new Date(Y-1,11,31),H),evo=pr==null?"—":(cr-pr>0?"+":"")+(cr-pr)+" pts";
-return '<div class="bs"><div><small>RÉUSSITE</small><b>'+Math.round(tot/(H.length*L.length)*100)+' %</b></div><div><small>JOURS PARFAITS</small><b>'+pf+' / '+L.length+'</b></div><div><small>VS PÉRIODE PRÉC.</small><b>'+evo+'</b></div></div><div class="h">Réussite par jour de la semaine</div><div class="yc">'+JR.map(function(j,i){var p=wt[i]?Math.round(wd[i]/wt[i]*100):0;return '<div><small>'+p+'%</small><i style="height:'+Math.round(p*.7)+'px"></i><small>'+j+'</small></div>'}).join("")+'</div>'+rows.map(function(r){var g="",m,dd;
-if(mo){var nd=new Date(Y,M+1,0).getDate();for(var k=1;k<=nd;k++){var dt=new Date(Y,M,k);g+='<button class="hc'+(hd(dt,r.h.id)?" on":"")+(dt>t0?" fu":"")+'" data-go="'+M+'-'+k+'"></button>'}}
-else for(m=0;m<12;m++){var a=0,z=0;for(dd=new Date(Y,m,1);dd.getMonth()==m&&dd<=t0;dd.setDate(dd.getDate()+1)){z++;if(hd(dd,r.h.id))a++}g+='<span class="hm" style="opacity:'+(z?(.15+.85*a/z):.08)+'"><small>'+AB[m].slice(0,1)+'</small></span>'}
-return '<div class="hrw"><div class="ct"><span>'+r.h.e+' '+E(r.h.n)+'</span><b>'+r.p+' %</b></div><div class="br"><i style="width:'+r.p+'%"></i></div><small class="dl">Série en cours : '+r.c+' j · Meilleure série : '+r.b+' j · '+r.n+'/'+L.length+' jours</small><div class="hg">'+g+'</div></div>'}).join("")}
+var tot=0,sch=0,pf=0,pfd=0,wd=[0,0,0,0,0,0,0],wt=[0,0,0,0,0,0,0];
+var rows=H.map(function(h){var n=0,t=0;L.forEach(function(x){if(hs(h,x)){t++;if(hd(x,h.id))n++}});tot+=n;sch+=t;
+var c=0,x=new Date(t0),k;for(k=0;k<400;k++){if(hs(h,x)){if(hd(x,h.id))c++;else if(k>0)break}x.setDate(x.getDate()-1)}
+var b=0,r=0;for(var y2=new Date(Y,0,1),e2=new Date(Math.min(new Date(Y,11,31),t0));y2<=e2;y2.setDate(y2.getDate()+1)){if(hs(h,y2)){if(hd(y2,h.id)){r++;if(r>b)b=r}else r=0}}
+return {h:h,n:n,t:t,p:t?Math.round(n/t*100):0,c:c,b:b}});
+L.forEach(function(x){var S=H.filter(function(h){return hs(h,x)}),n=S.filter(function(h){return hd(x,h.id)}).length,w=(x.getDay()+6)%7;wd[w]+=n;wt[w]+=S.length;if(S.length){pfd++;if(n==S.length)pf++}});
+var cr=sch?Math.round(tot/sch*100):0,pr=hrate(mo?new Date(Y,M-1,1):new Date(Y-1,0,1),mo?new Date(Y,M,0):new Date(Y-1,11,31),H),evo=pr==null?"—":(cr-pr>0?"+":"")+(cr-pr)+" pts";
+return '<div class="bs"><div><small>RÉUSSITE</small><b>'+cr+' %</b></div><div><small>JOURS PARFAITS</small><b>'+pf+' / '+pfd+'</b></div><div><small>VS PÉRIODE PRÉC.</small><b>'+evo+'</b></div></div><div class="h">Réussite par jour de la semaine</div><div class="yc">'+JR.map(function(j,i){var p=wt[i]?Math.round(wd[i]/wt[i]*100):0;return '<div><small>'+p+'%</small><i style="height:'+Math.round(p*.7)+'px"></i><small>'+j+'</small></div>'}).join("")+'</div>'+rows.map(function(r){var g="",m,dd;
+if(mo){var nd=new Date(Y,M+1,0).getDate();for(var k=1;k<=nd;k++){var dt=new Date(Y,M,k);g+='<button class="hc'+(hd(dt,r.h.id)?" on":"")+(dt>t0?" fu":"")+(hs(r.h,dt)?"":" off")+'" data-go="'+M+'-'+k+'"></button>'}}
+else for(m=0;m<12;m++){var a=0,z=0;for(dd=new Date(Y,m,1);dd.getMonth()==m&&dd<=t0;dd.setDate(dd.getDate()+1)){if(hs(r.h,dd)){z++;if(hd(dd,r.h.id))a++}}g+='<span class="hm" style="opacity:'+(z?(.15+.85*a/z):.08)+'"><small>'+AB[m].slice(0,1)+'</small></span>'}
+return '<div class="hrw"><div class="ct"><span>'+r.h.e+' '+E(r.h.n)+(r.h.dy&&r.h.dy.length?' <small class="dl">('+r.h.dy.slice().sort().map(function(i){return JR[i]}).join(" ")+')</small>':"")+'</span><b>'+r.p+' %</b></div><div class="br"><i style="width:'+r.p+'%"></i></div><small class="dl">Série en cours : '+r.c+' · Meilleure série : '+r.b+' · '+r.n+'/'+r.t+' prévus</small><div class="hg">'+g+'</div></div>'}).join("")}
+document.addEventListener("click",function(e){var a=e.target.dataset.hd;if(a!=null){var q=a.split("|"),h=hw().find(function(z){return z.id==q[0]}),i=+q[1];if(!h)return;var arr=h.dy&&h.dy.length?h.dy.slice():[0,1,2,3,4,5,6],k=arr.indexOf(i);if(k>=0){if(arr.length>1)arr.splice(k,1)}else arr.push(i);h.dy=arr.length==7?null:arr;save();hmod()}});
 document.addEventListener("click",function(e){var t=e.target,a=t.dataset,c;
 if(t.id=="hopen")hmod();
 else if(t.id=="hcl"){document.getElementById("hm").remove();render()}
@@ -363,6 +371,32 @@ if(DF.length){var ma=Math.max.apply(null,dv.map(v=>v==null?0:Math.abs(v)).concat
 return h+'<div class="h">Détail par jour</div>'+R.slice().reverse().map(x=>'<div class="li">'+lk(x)+'<div class="lt">'+(x.w!=null?f1(x.w)+" kg":"")+(x.c!=null?" · consommé "+fk(x.c):"")+(x.b!=null?" · dépensé "+fk(x.b):"")+(x.df!=null?" · <b>"+(x.df>0?"+":"")+fk(x.df)+"</b>":"")+'</div></div>').join("")}
 document.addEventListener("click",function(e){var t=e.target;if(t.id=="popen")pmod();else if(t.id=="pcl"){document.getElementById("pm").remove();render()}});
 document.addEventListener("input",function(e){var f=e.target.dataset.sf;if(f!=null){var o=dy();o.sa=o.sa||{};o.sa[f]=e.target.value;save();document.getElementById("pd").textContent=pdt(o.sa)}});
+var HX=null,EM=null;
+function emod(){var o=document.getElementById("em");if(!o){o=document.createElement("div");o.id="em";document.body.appendChild(o)}
+var nd=new Date(EM.y,EM.m+1,0).getDate(),off=(new Date(EM.y,EM.m,1).getDay()+6)%7,g="",c,d,n=Object.keys(EM.sel).length;
+for(c=0;c<off;c++)g+='<span></span>';
+for(d=1;d<=nd;d++){var k=EM.y+"-"+EM.m+"-"+d;g+='<button class="vd'+(EM.sel[k]?" ems":"")+'" data-ed="'+k+'">'+d+'</button>'}
+o.innerHTML='<div class="lb"><b>'+E(EM.r[0]||EM.r[1])+' · plusieurs jours</b><div class="ct"><button data-emn="-1">‹</button><span>'+MOIS[EM.m]+' '+EM.y+'</span><button data-emn="1">›</button></div><div class="vg">'+["L","M","M","J","V","S","D"].map(function(l){return '<small>'+l+'</small>'}).join("")+g+'</div><label>Couleur<input type="color" id="emc" value="'+EM.r[2]+'"></label><div class="em">'+n+' jour'+(n>1?"s":"")+' choisi'+(n>1?"s":"")+'</div><button id="eap">Ajouter aux jours choisis</button><button id="ecl">Fermer</button></div>'}
+document.addEventListener("click",function(e){var t=e.target,a=t.dataset,r;
+if(a.em!=null){r=dy().ev[+a.em];if(r){EM={r:[r[0],r[1],r[2]||"#7f8b8d"],i:+a.em,y:Y,m:M,sel:{}};emod()}}
+else if(a.ed!=null){if(EM.sel[a.ed])delete EM.sel[a.ed];else EM.sel[a.ed]=1;emod()}
+else if(a.emn!=null){EM.m+=+a.emn;if(EM.m<0){EM.m=11;EM.y--}if(EM.m>11){EM.m=0;EM.y++}emod()}
+else if(t.id=="ecl")document.getElementById("em").remove();
+else if(t.id=="eap"){var ks=Object.keys(EM.sel),cc=document.getElementById("emc").value,r0=dy().ev[EM.i];if(r0)r0[2]=cc;ks.forEach(function(k){var q=k.split("-"),o=dyk(+q[0],+q[1],+q[2]);var ex=o.ev.find(function(x){return x&&x[0]==EM.r[0]&&x[1]==EM.r[1]});if(ex){ex[2]=cc;return}var i=o.ev.findIndex(function(x){return !(x&&(x[0]||x[1]))}),v=[EM.r[0],EM.r[1],cc];if(i>=0)o.ev[i]=v;else o.ev.push(v)});
+document.getElementById("em").remove();save();render();toast(ks.length+" jour"+(ks.length>1?"s":"")+" ajouté"+(ks.length>1?"s":"")+".")}
+else if(a.he!=null){HX=HX==a.he?null:a.he;hmod()}});
+var HM=null;
+function hmo(){var o=document.getElementById("hmo");if(!o){o=document.createElement("div");o.id="hmo";document.body.appendChild(o)}
+var H=hl(),nd=new Date(HM.y,HM.m+1,0).getDate(),d,h='<div class="lb"><b>Tracking · mois</b><div class="ct"><button data-hmn="-1">‹</button><span>'+MOIS[HM.m]+' '+HM.y+'</span><button data-hmn="1">›</button></div><div class="em">Touche un emoji pour cocher tout le mois, ou un jour pour cocher toutes les habitudes.</div><div class="hmg" style="grid-template-columns:48px repeat('+H.length+',1fr)"><span></span>'+H.map(function(x){return '<button class="hh" data-hca="'+x.id+'" title="Tout cocher">'+x.e+'</button>'}).join("");
+for(d=1;d<=nd;d++){var dt=new Date(HM.y,HM.m,d),ob=DB["d-"+HM.y+"-"+HM.m+"-"+d];h+='<button class="hl" data-hcr="'+d+'">'+JR[(dt.getDay()+6)%7]+' '+d+'</button>'+H.map(function(x){var dn=!!(ob&&ob.hb&&ob.hb[x.id]);return hs(x,dt)?'<button class="hcell'+(dn?" on":"")+'" data-hm="'+x.id+'|'+d+'">'+(dn?"✓":"")+'</button>':'<span class="hcell off"></span>'}).join("")}
+o.innerHTML=h+'</div><button id="hmc">Fermer</button></div>'}
+document.addEventListener("click",function(e){var t=e.target,a=t.dataset;
+if(a.hmo!=null){HM={y:Y,m:M};hmo()}
+else if(a.hmn!=null){HM.m+=+a.hmn;if(HM.m<0){HM.m=11;HM.y--}if(HM.m>11){HM.m=0;HM.y++}hmo()}
+else if(a.hm!=null){var q=a.hm.split("|"),o=dyk(HM.y,HM.m,+q[1]);o.hb=o.hb||{};o.hb[q[0]]=o.hb[q[0]]?0:1;save();hmo()}
+else if(a.hca!=null){var nd2=new Date(HM.y,HM.m+1,0).getDate(),h2=hl().find(function(z){return z.id==a.hca}),ds=[],k2,all=true;for(k2=1;k2<=nd2;k2++)if(hs(h2,new Date(HM.y,HM.m,k2)))ds.push(k2);ds.forEach(function(k){if(!hd(new Date(HM.y,HM.m,k),a.hca))all=false});ds.forEach(function(k){var o=dyk(HM.y,HM.m,k);o.hb=o.hb||{};o.hb[a.hca]=all?0:1});save();hmo()}
+else if(a.hcr!=null){var dt2=new Date(HM.y,HM.m,+a.hcr),S=hl().filter(function(z){return hs(z,dt2)}),all2=S.every(function(z){return hd(dt2,z.id)}),o2=dyk(HM.y,HM.m,+a.hcr);o2.hb=o2.hb||{};S.forEach(function(z){o2.hb[z.id]=all2?0:1});save();hmo()}
+else if(t.id=="hmc"){document.getElementById("hmo").remove();if(document.getElementById("hm"))hmod();render()}});
 function dayBud(){var o=bops(Y,M).filter(function(x){return x.d==SD}),s=bsum(o);
 return '<div class="bdc"><div class="h" style="margin-top:0">Budget du jour</div><div class="bf"><select id="bt"><option value="dep">Dépense</option><option value="rev">Revenu</option></select><select id="bc">'+copts("dep")+'</select><input id="ba" type="number" inputmode="decimal" placeholder="Montant (MAD)"><input id="bn" type="text" placeholder="Note"><button id="bad">Ajouter</button></div>'+o.map(function(x){return opRow(x,0)}).join("")+(o.length?'<div class="op"><span class="oc"><b>Total du jour</b></span><span><b class="rd">'+mad(s[1])+'</b>'+(s[0]?' <b class="gr">+'+mad(s[0])+'</b>':"")+'</span></div>':"")+'</div>'}
 function bud(){var nd=new Date(Y,M+1,0).getDate(),o=bops(Y,M),s=bsum(o),sp=cats(o),cur=(Y==now.getFullYear()&&M==now.getMonth()),el=cur?now.getDate():nd,pm=M?M-1:11,py=M?Y:Y-1,po=bops(py,pm),ps=bsum(po),pp=cats(po),pd={},bd=0,bv=0,d;
