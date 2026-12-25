@@ -67,6 +67,8 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .sticky:before{content:"📎";position:absolute;top:-8px;left:12px;font-size:22px}
 .um{position:absolute;right:120px;top:-62px;z-index:2;pointer-events:none}
 .pg{padding:6px 2px}
+.qt2{font-size:12px;line-height:16px;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}.qb{display:flex;justify-content:flex-end;gap:2px}.qb button{border:0;background:none;font-size:14px;cursor:pointer;padding:0 4px}
+#cq{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .qsel{background:none;color:var(--ink);text-align:left;padding:6px 0;border-radius:0;font:13px system-ui,sans-serif;flex:1}
 .lb .hh{display:flex;flex-direction:column;align-items:center;min-width:0}.lb .hh small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px system-ui,sans-serif;color:var(--mute)}
 .ths{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lb .thb{display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:8px;border-radius:12px;font:12px system-ui,sans-serif}.lb .thb.on{border-color:var(--head)}.thb i{width:14px;height:14px;border-radius:50%;display:inline-block}
 :root[data-th] .paper,:root[data-th] .qn,:root[data-th] .bdc,:root[data-th] .lb{border-radius:var(--rp);box-shadow:var(--shp)}
@@ -416,6 +418,19 @@ var TH=[["nat","Naturel","#7f8b8d","#c6b8a8"],["min","Minimal","#18181b","#e4e4e
 function applyTh(){var k=DB.pref&&DB.pref.th,r=document.documentElement;if(!r)return;if(k&&k!="nat")r.dataset.th=k;else delete r.dataset.th}
 function themeUI(){var c=(DB.pref&&DB.pref.th)||"nat";return '<div class="sub">Thème</div><div class="ths">'+TH.map(function(t){return '<button class="thb'+(c==t[0]?" on":"")+'" data-th="'+t[0]+'"><i style="background:'+t[2]+'"></i><i style="background:'+t[3]+'"></i><span>'+t[1]+'</span></button>'}).join("")+'</div>'}
 document.addEventListener("click",function(e){var k=e.target.closest&&e.target.closest("[data-th]");if(k&&k.dataset.th&&k.className.indexOf("thb")>=0){DB.pref=DB.pref||{};DB.pref.th=k.dataset.th;save();applyTh();setUI()}});
+var QD=["Un petit pas chaque jour mène loin.","Fais aujourd’hui ce que ton futur toi te remerciera d’avoir fait.","La régularité bat l’intensité.","Ce que tu répètes devient ce que tu es.","Commence là où tu es, avec ce que tu as.","Chaque journée est une page blanche.","Respire. Tu avances à ton rythme.","L’organisation d’aujourd’hui, la liberté de demain.","Un objectif sans plan reste un souhait.","Fais simple, fais maintenant.","Prends soin de ton corps, il est ta maison.","Les petites victoires comptent aussi.","Ne remets pas à demain ce qui peut te rendre fier ce soir.","Le calme est une force.","Aujourd’hui est une bonne occasion de bien faire."],SQI=Math.floor(Math.random()*15);
+function ql(){return DB.cit&&DB.cit.l.length?DB.cit.l:QD}
+function qw(){if(!DB.cit)DB.cit={l:QD.slice()};return DB.cit.l}
+function cq(){var L=ql();return L[SQI%L.length]}
+function qmod(){var o=document.getElementById("cq");if(!o){o=document.createElement("div");o.id="cq";document.body.appendChild(o)}var L=ql(),c=SQI%L.length;
+o.innerHTML='<div class="lb"><b>Mes citations</b><div class="em">Une citation de cette liste s’affiche à chaque ouverture de l’app. Touche-en une pour l’afficher maintenant.</div>'+L.map(function(q,i){return '<div class="hr"><button class="qsel" data-qs="'+i+'">'+(i==c?"✓ ":"")+E(q)+'</button><button class="x2" data-qd="'+i+'">×</button></div>'}).join("")+'<div class="cadd"><input id="qn2" type="text" placeholder="Nouvelle citation"><button data-qa="1">+</button></div><button id="cqc">Fermer</button></div>'}
+document.addEventListener("click",function(e){var t=e.target,a=t.dataset;
+if(a.qn!=null){var n=ql().length;if(n>1){var k=SQI%n,r;do{r=Math.floor(Math.random()*n)}while(r==k);SQI=r}render()}
+else if(a.qm!=null)qmod();
+else if(a.qs!=null){SQI=+a.qs;qmod()}
+else if(a.qd!=null){qw().splice(+a.qd,1);save();qmod()}
+else if(a.qa!=null){var v=document.getElementById("qn2").value.trim();if(v){qw().push(v);save();qmod()}}
+else if(t.id=="cqc"){document.getElementById("cq").remove();render()}});
 function dayBud(){var o=bops(Y,M).filter(function(x){return x.d==SD}),s=bsum(o);
 return '<div class="bdc"><div class="h" style="margin-top:0">Budget du jour</div><div class="bf"><select id="bt"><option value="dep">Dépense</option><option value="rev">Revenu</option></select><select id="bc">'+copts("dep")+'</select><input id="ba" type="number" inputmode="decimal" placeholder="Montant (MAD)"><input id="bn" type="text" placeholder="Note"><button id="bad">Ajouter</button></div>'+o.map(function(x){return opRow(x,0)}).join("")+(o.length?'<div class="op"><span class="oc"><b>Total du jour</b></span><span><b class="rd">'+mad(s[1])+'</b>'+(s[0]?' <b class="gr">+'+mad(s[0])+'</b>':"")+'</span></div>':"")+'</div>'}
 function bud(){var nd=new Date(Y,M+1,0).getDate(),o=bops(Y,M),s=bsum(o),sp=cats(o),cur=(Y==now.getFullYear()&&M==now.getMonth()),el=cur?now.getDate():nd,pm=M?M-1:11,py=M?Y:Y-1,po=bops(py,pm),ps=bsum(po),pp=cats(po),pd={},bd=0,bv=0,d;
@@ -468,7 +483,7 @@ function render(){applyTh();if(V!="sw")WO=0;var yl=document.getElementById("yl")
  h+='</div><div class="col">';
  h+='<div class="h">Événements intéressants</div>'+evt();
  h+='<div class="tape"><textarea class="in" data-f="tp" placeholder="À voir : ...">'+E(dd.tp)+'</textarea></div>';
- h+='<div class="h">Fêtes et anniversaires</div>'+spt()+'<div class="sticky sk2"><textarea data-f="st">'+E(dd.st)+'</textarea></div>';
+ h+='<div class="h">Fêtes et anniversaires</div>'+spt()+'<div class="sticky sk2"><div class="qt2">'+E(cq())+'</div><div class="qb"><button data-qn="1" title="Une autre citation">↻</button><button data-qm="1" title="Mes citations">📚</button></div></div>';
  h+='</div></div>'+hbtn()+sbtn();
  
  P.className="paper";P.innerHTML=h;
