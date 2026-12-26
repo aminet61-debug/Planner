@@ -67,6 +67,8 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .sticky:before{content:"📎";position:absolute;top:-8px;left:12px;font-size:22px}
 .um{position:absolute;right:120px;top:-62px;z-index:2;pointer-events:none}
 .pg{padding:6px 2px}
+#pen{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:300;display:flex;background:var(--head);border-radius:999px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.35)}#pen button{border:0;background:none;color:#fff;border-radius:999px;padding:8px 12px;font:700 12px system-ui,sans-serif;cursor:pointer}#pen button.on{background:rgba(255,255,255,.28)}
+#lgm{position:fixed;inset:0;z-index:230;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .lnk{background:none;color:var(--mute);padding:4px;font-weight:400}#lgs{color:#b3402f;font-size:12px}
 .qt2{font-size:12px;line-height:16px;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}.qb{display:flex;justify-content:flex-end;gap:2px}.qb button{border:0;background:none;font-size:14px;cursor:pointer;padding:0 4px}
 #cq{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .qsel{background:none;color:var(--ink);text-align:left;padding:6px 0;border-radius:0;font:13px system-ui,sans-serif;flex:1}
 .lb .hh{display:flex;flex-direction:column;align-items:center;min-width:0}.lb .hh small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px system-ui,sans-serif;color:var(--mute)}
@@ -186,7 +188,7 @@ function lkSave(){try{if(LK)localStorage.setItem("pl-lock",JSON.stringify(LK));e
 function bio(){try{navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:Uint8Array.from(atob(LK.c),function(c){return c.charCodeAt(0)})}],userVerification:"required",timeout:60000}}).then(function(){var o=document.getElementById("lk");if(o)o.remove()}).catch(function(){})}catch(e){}}
 function showLock(){if(!LK||!LK.h||document.getElementById("lk"))return;var o=document.createElement("div");o.id="lk";o.innerHTML='<div class="lb"><b>🔒 Planner</b><input type="password" id="lp" placeholder="Mot de passe" autocomplete="off"><button id="lu">Déverrouiller</button>'+(LK.c?'<button id="lf">👆 Empreinte ou visage</button>':"")+'<div id="le"></div></div>';document.body.appendChild(o);if(LK.c)bio()}
 function setUI(msg){var o=document.getElementById("sm");if(!o){o=document.createElement("div");o.id="sm";document.body.appendChild(o)}var on=LK&&LK.h;
-o.innerHTML='<div class="lb"><b>⚙ Réglages</b><div class="sub">Verrouillage</div><input type="password" id="np" placeholder="'+(on?"Nouveau mot de passe":"Choisir un mot de passe")+'" autocomplete="off"><button id="sp">'+(on?"Changer":"Activer")+' le mot de passe</button>'+(on?'<button id="sb">'+(LK.c?"Désactiver":"Activer")+' empreinte / visage</button><button id="sr">Retirer le verrouillage</button>':"")+themeUI()+syUI()+'<div id="sg">'+(msg||"")+'</div><button id="sx">Fermer</button></div>'}
+o.innerHTML='<div class="lb"><b>⚙ Réglages</b><div class="sub">Verrouillage</div><input type="password" id="np" placeholder="'+(on?"Nouveau mot de passe":"Choisir un mot de passe")+'" autocomplete="off"><button id="sp">'+(on?"Changer":"Activer")+' le mot de passe</button>'+(on?'<button id="sb">'+(LK.c?"Désactiver":"Activer")+' empreinte / visage</button><button id="sr">Retirer le verrouillage</button>':"")+penUI()+themeUI()+syUI()+'<div id="sg">'+(msg||"")+'</div><button id="sx">Fermer</button></div>'}
 document.addEventListener("click",function(e){var t=e.target,a,i;
 if(t.id=="tdy"){Y=now.getFullYear();M=now.getMonth();SD=now.getDate();V="m";render();window.scrollTo(0,0);return}
 if((a=t.dataset.yy)!=null){Y+=+a;render();return}
@@ -204,10 +206,10 @@ try{navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(ne
 document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="lp")document.getElementById("lu").click()});
 document.addEventListener("visibilitychange",function(){if(document.hidden)HT=Date.now();else if(HT&&Date.now()-HT>30000)showLock()});
 var FB=null,FU=null,PT=0,SYNCING=false,SYM="";
-function fbc(){try{return JSON.parse(localStorage.getItem("pl-fbc")||"null")}catch(e){return null}}
+var FBDEF=null;function fbc(){try{return JSON.parse(localStorage.getItem("pl-fbc")||"null")||FBDEF}catch(e){return FBDEF}}
 function ld(u){return new Promise(function(ok,ko){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function syMsg(t){SYM=t;var o=document.getElementById("sy");if(o)o.textContent=t}
-async function fbInit(){if(FB)return;var c=fbc();if(!c)throw 0;var b="https://www.gstatic.com/firebasejs/10.12.2/firebase-";await ld(b+"app-compat.js");await ld(b+"auth-compat.js");await ld(b+"firestore-compat.js");firebase.initializeApp(c);FB=firebase;firebase.auth().onAuthStateChanged(function(u){FU=u;if(u){localStorage.setItem("pl-sync","1");syncNow()}if(document.getElementById("sm"))setUI()})}
+async function fbInit(){if(FB)return;var c=fbc();if(!c)throw 0;var b="https://www.gstatic.com/firebasejs/10.12.2/firebase-";await ld(b+"app-compat.js");await ld(b+"auth-compat.js");await ld(b+"firestore-compat.js");firebase.initializeApp(c);FB=firebase;firebase.auth().onAuthStateChanged(function(u){FU=u;if(u){localStorage.setItem("pl-sync","1");var lm=document.getElementById("lgm");if(lm)lm.remove();syncNow()}if(document.getElementById("sm"))setUI()})}
 async function syncNow(){if(!FU||SYNCING)return;SYNCING=true;syMsg("Synchronisation…");try{var ref=FB.firestore().collection("users").doc(FU.uid),d=await ref.get(),ch=false;
 if(d.exists){var R=JSON.parse(d.data().data||"{}");for(var k in R){var r=R[k];if(!DB[k]||(r._u||0)>(DB[k]._u||0)){DB[k]=r;SH[k]=sig(r);ch=true}}}
 var str=JSON.stringify(DB);if(str.length>900000)throw new Error("big");
@@ -216,9 +218,9 @@ syMsg("Synchronisé à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",m
 function pushSoon(){if(!FU)return;clearTimeout(PT);PT=setTimeout(syncNow,2500)}
 function syUI(){var h='<div class="sub">Synchronisation</div>';
 if(!fbc())h+='<textarea id="fc" placeholder="Colle ici le bloc firebaseConfig de ton projet Firebase"></textarea><button id="fs">Enregistrer la configuration</button>';
-else if(!FU)h+='<button id="gi">Se connecter avec Google</button><button id="fr">Changer la configuration</button>';
+else if(!FU)h+='<button id="lgo">Se connecter avec e-mail</button><button id="gi">Se connecter avec Google</button><button id="fr">Changer la configuration</button>';
 else h+='<div>Connecté : '+E(FU.email)+'</div><button id="sn">Synchroniser maintenant</button><button id="so">Se déconnecter</button>';
-return h+'<div id="sy">'+SYM+'</div>'}
+if(fbc())h+='<div class="sub">Partager l’app</div><button id="shr">Envoyer le lien d’installation</button><input id="shu" readonly style="display:none">';return h+'<div id="sy">'+SYM+'</div>'}
 document.addEventListener("click",function(e){var t=e.target;
 if(t.id=="fs"){var c={},x,re=/(\w+)\s*:\s*"([^"]*)"/g,v=document.getElementById("fc").value;while(x=re.exec(v))c[x[1]]=x[2];if(!c.apiKey||!c.projectId){syMsg("Configuration invalide : il faut apiKey et projectId.");return}localStorage.setItem("pl-fbc",JSON.stringify(c));syMsg("");setUI("Configuration enregistrée.");return}
 if(t.id=="fr"){localStorage.removeItem("pl-fbc");syMsg("Recharge l’app pour appliquer.");setUI();return}
@@ -431,6 +433,29 @@ else if(a.qs!=null){SQI=+a.qs;qmod()}
 else if(a.qd!=null){qw().splice(+a.qd,1);save();qmod()}
 else if(a.qa!=null){var v=document.getElementById("qn2").value.trim();if(v){qw().push(v);save();qmod()}}
 else if(t.id=="cqc"){document.getElementById("cq").remove();render()}});
+document.addEventListener("click",function(e){if(e.target.id!="shr")return;var c=fbc();if(!c)return;var u=location.origin+location.pathname+"#cfg="+btoa(JSON.stringify(c)).replace(/\+/g,"-").replace(/\//g,"_");
+if(navigator.share)navigator.share({title:"Planner",text:"Installe mon planner : ouvre le lien, touche « Se connecter avec Google », et tes données sont synchronisées.",url:u}).catch(function(){});
+else{try{navigator.clipboard.writeText(u)}catch(er){}var i=document.getElementById("shu");i.style.display="block";i.value=u;syMsg("Lien prêt : copie-le et envoie-le.")}});
+function loginUI(msg){var o=document.getElementById("lgm");if(!o){o=document.createElement("div");o.id="lgm";document.body.appendChild(o)}
+o.innerHTML='<div class="lb"><b>Bienvenue 👋</b><div class="em">Connecte-toi pour sauvegarder tes données et les retrouver sur tous tes appareils.</div><input id="em1" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="pw1" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password"><button data-ea="in">Se connecter</button><button data-ea="new">Créer mon compte</button><button class="lnk" data-ea="rs">Mot de passe oublié ?</button><button data-ea="gg">Continuer avec Google</button><div id="lgs">'+(msg||"")+'</div><button class="lnk" data-ea="skip">Plus tard</button></div>'}
+function lgs(t){var o=document.getElementById("lgs");if(o)o.textContent=t}
+function erf(er){var c=(er&&er.code)||"";return /invalid-credential|wrong-password|user-not-found/.test(c)?"E-mail ou mot de passe incorrect.":c=="auth/email-already-in-use"?"Un compte existe déjà avec cet e-mail : touche Se connecter.":c=="auth/weak-password"?"Mot de passe trop court (6 caractères minimum).":c=="auth/invalid-email"?"Adresse e-mail invalide.":c=="auth/operation-not-allowed"?"La connexion par e-mail n’est pas activée dans Firebase.":c=="auth/network-request-failed"?"Pas de connexion internet.":"Connexion impossible ("+(c||"erreur")+")."}
+document.addEventListener("click",function(e){var t=e.target,a=t.dataset.ea;if(t.id=="lgo"){loginUI();return}if(a==null)return;
+if(a=="skip"){localStorage.setItem("pl-skip","1");document.getElementById("lgm").remove();return}
+var em=document.getElementById("em1").value.trim(),pw=document.getElementById("pw1").value;
+if(a=="gg"){lgs("Connexion…");fbInit().then(function(){var p=new firebase.auth.GoogleAuthProvider();return firebase.auth().signInWithPopup(p).catch(function(){return firebase.auth().signInWithRedirect(p)})}).catch(function(er){lgs(erf(er))});return}
+if(!em){lgs("Entre ton adresse e-mail.");return}
+if(a=="rs"){fbInit().then(function(){return firebase.auth().sendPasswordResetEmail(em)}).then(function(){lgs("E-mail de réinitialisation envoyé à "+em+".")}).catch(function(er){lgs(erf(er))});return}
+if(!pw){lgs("Entre ton mot de passe.");return}
+lgs("Connexion…");fbInit().then(function(){var A=firebase.auth();return a=="new"?A.createUserWithEmailAndPassword(em,pw):A.signInWithEmailAndPassword(em,pw)}).catch(function(er){lgs(erf(er))})});
+var PM=localStorage.getItem("pl-pen")||"kb",PT2=0;
+function applyPen(){try{document.querySelectorAll("textarea,input[type=text],input[type=number],input[type=email],input[type=search]").forEach(function(x){if(PM=="pen"){if(x.getAttribute("inputmode")!="none"){x.setAttribute("data-im0",x.getAttribute("inputmode")||"");x.setAttribute("inputmode","none")}}else if(x.getAttribute("inputmode")=="none"){var o=x.getAttribute("data-im0");if(o)x.setAttribute("inputmode",o);else x.removeAttribute("inputmode")}})}catch(er){}}
+function showPill(){var p=document.getElementById("pen");if(!p){p=document.createElement("div");p.id="pen";document.body.appendChild(p)}p.style.display="flex";p.innerHTML='<button data-pm="kb" class="'+(PM=="kb"?"on":"")+'">⌨️ Clavier</button><button data-pm="pen" class="'+(PM=="pen"?"on":"")+'">✍️ Stylet</button>'}
+function setPen(v){PM=v;localStorage.setItem("pl-pen",v);applyPen();var p=document.getElementById("pen");if(p&&p.style.display!="none")showPill();if(document.getElementById("sm"))setUI();toast(v=="pen"?"Mode stylet : le clavier ne s’ouvre plus, écris avec le stylet.":"Mode clavier.")}
+function penUI(){return '<div class="sub">Écriture</div><div class="ths"><button class="thb'+(PM=="kb"?" on":"")+'" data-pm="kb"><span>⌨️ Clavier</span></button><button class="thb'+(PM=="pen"?" on":"")+'" data-pm="pen"><span>✍️ Stylet</span></button></div><button id="fsb">Plein écran</button>'}
+document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-pm],#fsb"):null;if(!t)return;if(t.dataset.pm)setPen(t.dataset.pm);else{try{var r=document.documentElement;(r.requestFullscreen||r.webkitRequestFullscreen).call(r)}catch(er){}}});
+["pointerdown","pointermove","pointerover"].forEach(function(ev){document.addEventListener(ev,function(e){if(e.pointerType=="pen"){PT2=Date.now();var p=document.getElementById("pen");if(!p||p.style.display=="none")showPill()}},true)});
+try{setInterval(function(){var p=document.getElementById("pen");if(p&&Date.now()-PT2>60000)p.style.display="none"},5000);if(typeof MutationObserver!="undefined")new MutationObserver(applyPen).observe(document.body,{childList:true,subtree:true});applyPen()}catch(er){}
 function dayBud(){var o=bops(Y,M).filter(function(x){return x.d==SD}),s=bsum(o);
 return '<div class="bdc"><div class="h" style="margin-top:0">Budget du jour</div><div class="bf"><select id="bt"><option value="dep">Dépense</option><option value="rev">Revenu</option></select><select id="bc">'+copts("dep")+'</select><input id="ba" type="number" inputmode="decimal" placeholder="Montant (MAD)"><input id="bn" type="text" placeholder="Note"><button id="bad">Ajouter</button></div>'+o.map(function(x){return opRow(x,0)}).join("")+(o.length?'<div class="op"><span class="oc"><b>Total du jour</b></span><span><b class="rd">'+mad(s[1])+'</b>'+(s[0]?' <b class="gr">+'+mad(s[0])+'</b>':"")+'</span></div>':"")+'</div>'}
 function bud(){var nd=new Date(Y,M+1,0).getDate(),o=bops(Y,M),s=bsum(o),sp=cats(o),cur=(Y==now.getFullYear()&&M==now.getMonth()),el=cur?now.getDate():nd,pm=M?M-1:11,py=M?Y:Y-1,po=bops(py,pm),ps=bsum(po),pp=cats(po),pd={},bd=0,bv=0,d;
@@ -510,6 +535,8 @@ document.addEventListener("input",function(e){
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset.l&&V=="m"){var L=dy()[t.dataset.l],n=L.length-1;if(+t.dataset.i>=n-1)setTimeout(render,0)}});
 render();showLock();
 if(fbc()&&localStorage.getItem("pl-sync")=="1")fbInit().catch(function(){});
+if(fbc()&&localStorage.getItem("pl-sync")!="1"&&localStorage.getItem("pl-skip")!="1")setTimeout(function(){loginUI()},500);
+try{var hh=location.hash;if(hh.indexOf("#cfg=")==0){var cf=JSON.parse(atob(hh.slice(5).replace(/-/g,"+").replace(/_/g,"/")));if(cf&&cf.apiKey&&cf.projectId){localStorage.setItem("pl-fbc",JSON.stringify(cf));history.replaceState(null,"",location.pathname+location.search);setTimeout(function(){loginUI()},300)}}}catch(er){}
 </script>
 <script>
 async function doExport(){bkMsg("Préparation…");var name="planner-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",blob=new Blob([JSON.stringify({app:"planner",v:3,db:DB})],{type:"application/json"});
