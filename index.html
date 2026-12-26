@@ -67,6 +67,24 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 .sticky:before{content:"📎";position:absolute;top:-8px;left:12px;font-size:22px}
 .um{position:absolute;right:120px;top:-62px;z-index:2;pointer-events:none}
 .pg{padding:6px 2px}
+:root[data-th="sab"]{--bg:linear-gradient(180deg,#f8f2ea,#f1e8dc);--wood:#f1e8dc;--wood2:#f1e8dc;--paper:#fffdf9;--ink:#4a4038;--mute:#9a8c80;--line:#ece3d8;--teal:#9db7a3;--blue:#7f9f8c;--gold:#efe5d6;--goldt:#6b5d4f;--head:#86a08a;--headt:#fff;--note:#fbf0d3;--notep:#fffdf9;--clay:#e0b9a6;--tape:#b7ccb9;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:26px;--rc:18px;--rbt:14px;--rt:999px;--rm:0 16px 16px 0;--rd:50%;--shp:0 0 0 1px #ece3d8,0 10px 30px rgba(120,100,80,.08)}
+:root[data-th="sab"] .tabs{background:#efe5d6;border-radius:999px;padding:4px;gap:4px;margin:0 4px 12px}
+:root[data-th="sab"] .tabs button{background:transparent;color:#8a7b6c;min-height:34px;padding:6px 4px;align-items:center;box-shadow:none}
+:root[data-th="sab"] .tabs button.on{background:#fffdf9;color:#4a4038;filter:none;box-shadow:0 2px 8px rgba(120,100,80,.15)}
+:root[data-th="sab"] .tabs button.home{background:transparent;font-size:15px;padding:6px 10px}
+:root[data-th="sab"] .mt button{background:#efe5d6;color:#8a7b6c;box-shadow:none}:root[data-th="sab"] .mt button.on{background:#9db7a3;color:#fff}
+:root[data-th="sab"] .gb button,:root[data-th="sab"] .hbtn,:root[data-th="sab"] .bv button,:root[data-th="sab"] .lb>button,:root[data-th="sab"] .cadd button{background:transparent;color:#6f8a77;border:1.5px solid #b7ccb9;box-shadow:none}
+:root[data-th="sab"] .bv button.on{background:#9db7a3;color:#fff;border-color:#9db7a3}:root[data-th="sab"] .lb .thb.on{border-color:#9db7a3}
+:root[data-th="sab"] th{background:#efe5d6;color:#6b5d4f}:root[data-th="sab"] td{border-color:#ece3d8}
+:root[data-th="sab"] .bs div,:root[data-th="sab"] .sc,:root[data-th="sab"] .wd{background:transparent;border:1px solid #ece3d8}
+:root[data-th="sab"] h1{font-weight:600;letter-spacing:.5px}:root[data-th="sab"] .lab{color:#7f9f8c}
+:root[data-th="sab"] .dot:not(.w){background:#e4ede1;color:#4a4038}:root[data-th="sab"] .dot.w{background:#cfdccd;color:#4a4038}:root[data-th="sab"] .dot.sel{outline-color:#7f9f8c}
+:root[data-th="sab"] .tape,:root[data-th="sab"] .tape .in{color:#3f5546}:root[data-th="sab"] .tape .in::placeholder{color:#5f7566}
+:root[data-th="sab"] .hc.on,:root[data-th="sab"] .hm{background:#9db7a3}
+:root[data-th="sab"][data-theme="dark"] .tabs{background:#262a27}:root[data-th="sab"][data-theme="dark"] .tabs button.on{background:#3a403b;color:#eee}
+:root[data-th="bru"]{--bg:linear-gradient(180deg,#eef3f2,#e2eaea);--wood:#e8eeee;--wood2:#e8eeee;--paper:#ffffff;--ink:#22303a;--mute:#6d7f8c;--line:#e2e9ec;--teal:#5f8f9a;--blue:#3f6f86;--gold:#dfe9ec;--goldt:#35566a;--head:#35566a;--headt:#fff;--note:#fff4d6;--notep:#ffffff;--clay:#d9a79a;--tape:#7ea3ae;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:22px;--rc:16px;--rbt:12px;--rt:12px 12px 0 0;--rm:0 12px 12px 0;--rd:10px;--shp:0 8px 30px rgba(53,86,106,.12)}
+:root[data-th="cre"]{--bg:linear-gradient(180deg,#1b2233,#141a28);--wood:#141a28;--wood2:#141a28;--paper:#1f2738;--ink:#e8ecf4;--mute:#97a3b8;--line:#2d3850;--teal:#7d9fd0;--blue:#9bb4e0;--gold:#2d3850;--goldt:#e8ecf4;--head:#4a5f8f;--headt:#fff;--note:#3a3552;--notep:#1f2738;--clay:#c9a0b4;--tape:#5e77a8;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:22px;--rc:16px;--rbt:999px;--rt:14px 14px 0 0;--rm:0 14px 14px 0;--rd:50%;--shp:0 10px 34px rgba(0,0,0,.35)}
+:root[data-th="cre"] .sticky,:root[data-th="cre"] .sticky textarea{color:#e8ecf4}:root[data-th="cre"] .dot{color:#0f1626}
 .qt2{font-size:12px;line-height:16px;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}.qb{display:flex;justify-content:flex-end;gap:2px}.qb button{border:0;background:none;font-size:14px;cursor:pointer;padding:0 4px}
 #cq{position:fixed;inset:0;z-index:200;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .qsel{background:none;color:var(--ink);text-align:left;padding:6px 0;border-radius:0;font:13px system-ui,sans-serif;flex:1}
 .lb .hh{display:flex;flex-direction:column;align-items:center;min-width:0}.lb .hh small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px system-ui,sans-serif;color:var(--mute)}
@@ -76,13 +94,6 @@ td .in{padding:0 3px;height:21px;font-size:13px}
 :root[data-th] .gb button,:root[data-th] .hbtn,:root[data-th] .bv button,:root[data-th] .lb>button,:root[data-th] .cadd button,:root[data-th] .lk{border-radius:var(--rbt)}
 :root[data-th] .tabs button{border-radius:var(--rt)}:root[data-th] .mt button{border-radius:var(--rm)}
 :root[data-th] .dot:not(.w),:root[data-th] .vd{border-radius:var(--rd)}
-:root[data-th="min"]{--bg:#f4f4f5;--wood:#f4f4f5;--wood2:#f4f4f5;--paper:#fff;--ink:#111;--mute:#71717a;--line:#e4e4e7;--teal:#18181b;--blue:#18181b;--gold:#e4e4e7;--goldt:#18181b;--head:#18181b;--headt:#fff;--note:#fef9c3;--notep:#fff;--clay:#a1a1aa;--tape:#52525b;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:10px;--rc:8px;--rbt:8px;--rt:8px 8px 0 0;--rm:0 8px 8px 0;--rd:8px;--shp:0 0 0 1px #e4e4e7}
-:root[data-th="ros"]{--bg:linear-gradient(160deg,#ffe3ec,#ffd1dc 45%,#ffe9d6);--wood:#ffe3ec;--wood2:#ffd1dc;--paper:#fffafb;--ink:#3b2a30;--mute:#9a7b85;--line:#f3d3dc;--teal:#e58aa3;--blue:#d96b8a;--gold:#ffc9d6;--goldt:#8a3a52;--head:#d96b8a;--headt:#fff;--note:#ffe9a8;--notep:#fffafb;--clay:#f4a7b9;--tape:#e58aa3;--f:ui-rounded,"Nunito",system-ui,sans-serif;--rp:28px;--rc:18px;--rbt:999px;--rt:16px 16px 0 0;--rm:0 16px 16px 0;--rd:50%;--shp:0 12px 30px rgba(217,107,138,.25)}
-:root[data-th="oce"]{--bg:linear-gradient(160deg,#0f4c81,#2b7fbf 50%,#8fd0f0);--wood:#1d5f96;--wood2:#1d5f96;--paper:rgba(255,255,255,.78);--ink:#0b2540;--mute:#4a6a88;--line:rgba(11,37,64,.14);--teal:#2b7fbf;--blue:#0f4c81;--gold:rgba(255,255,255,.7);--goldt:#0f4c81;--head:#0f4c81;--headt:#fff;--note:#fff3b0;--notep:rgba(255,255,255,.78);--clay:#f2b880;--tape:#2b7fbf;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:24px;--rc:16px;--rbt:14px;--rt:14px 14px 0 0;--rm:0 14px 14px 0;--rd:50%;--shp:0 10px 40px rgba(6,40,80,.35)}
-:root[data-th="oce"] .paper,:root[data-th="oce"] .qn,:root[data-th="oce"] .bdc,:root[data-th="oce"] .lb{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5)}
-:root[data-th="sau"]{--bg:linear-gradient(170deg,#e8efe3,#d5e3d0);--wood:#dbe7d6;--wood2:#d0dfca;--paper:#fbfdf9;--ink:#26362c;--mute:#6b8070;--line:#dbe5d6;--teal:#6f9a7e;--blue:#4f7a5f;--gold:#cfe0c8;--goldt:#2f4a38;--head:#4f7a5f;--headt:#fff;--note:#f3ecc4;--notep:#fbfdf9;--clay:#c9a68a;--tape:#6f9a7e;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:20px;--rc:14px;--rbt:12px;--rt:12px 12px 0 0;--rm:0 12px 12px 0;--rd:50%;--shp:0 6px 20px rgba(79,122,95,.2)}
-:root[data-th="nuit"]{--bg:radial-gradient(circle at 20% 0%,#1b1f4b,#0b0f1a 60%);--wood:#0b0f1a;--wood2:#0b0f1a;--paper:#131a2b;--ink:#e6ecff;--mute:#8d9ac0;--line:#26304d;--teal:#06b6d4;--blue:#7c9cff;--gold:#26304d;--goldt:#e6ecff;--head:#7c3aed;--headt:#fff;--note:#2a2250;--notep:#131a2b;--clay:#f472b6;--tape:#7c3aed;--f:system-ui,-apple-system,"Segoe UI",sans-serif;--rp:18px;--rc:12px;--rbt:12px;--rt:12px 12px 0 0;--rm:0 12px 12px 0;--rd:50%;--shp:0 0 0 1px #26304d,0 10px 40px rgba(124,58,237,.25)}
-:root[data-th="nuit"] .sticky,:root[data-th="nuit"] .sticky textarea{color:#e6ecff}:root[data-th="nuit"] .dot{color:#04121c}
 :root[data-th][data-theme="dark"]{--paper:#1b1f23;--notep:#20252a;--ink:#ecedee;--mute:#9aa0a6;--line:#3a4046;--wood:#101214;--wood2:#101214;--bg:#101214}
 #hmo{position:fixed;inset:0;z-index:210;background:var(--wood);display:flex;align-items:center;justify-content:center;padding:20px}.lb .hmg{max-height:none;overflow:visible}.lb .hh,.lb .hl{background:none;color:var(--ink);padding:0;border-radius:6px}.lb .hh{font-size:18px}.lb .hl{font:11px system-ui,sans-serif;text-align:left;color:var(--mute)}
 .hmg{display:grid;gap:4px;align-items:center;text-align:center;max-height:58vh;overflow:auto}.hh{font-size:18px}.hl{font:11px system-ui,sans-serif;text-align:left;color:var(--mute)}
@@ -218,7 +229,7 @@ function syUI(){var h='<div class="sub">Synchronisation</div>';
 if(!fbc())h+='<textarea id="fc" placeholder="Colle ici le bloc firebaseConfig de ton projet Firebase"></textarea><button id="fs">Enregistrer la configuration</button>';
 else if(!FU)h+='<button id="gi">Se connecter avec Google</button><button id="fr">Changer la configuration</button>';
 else h+='<div>Connecté : '+E(FU.email)+'</div><button id="sn">Synchroniser maintenant</button><button id="so">Se déconnecter</button>';
-return h+'<div id="sy">'+SYM+'</div>'}
+if(fbc())h+='<div class="sub">Partager l’app</div><button id="shr">Envoyer le lien d’installation</button><input id="shu" readonly style="display:none">';return h+'<div id="sy">'+SYM+'</div>'}
 document.addEventListener("click",function(e){var t=e.target;
 if(t.id=="fs"){var c={},x,re=/(\w+)\s*:\s*"([^"]*)"/g,v=document.getElementById("fc").value;while(x=re.exec(v))c[x[1]]=x[2];if(!c.apiKey||!c.projectId){syMsg("Configuration invalide : il faut apiKey et projectId.");return}localStorage.setItem("pl-fbc",JSON.stringify(c));syMsg("");setUI("Configuration enregistrée.");return}
 if(t.id=="fr"){localStorage.removeItem("pl-fbc");syMsg("Recharge l’app pour appliquer.");setUI();return}
@@ -414,8 +425,8 @@ else if(a.hm!=null){var q=a.hm.split("|"),o=dyk(HM.y,HM.m,+q[1]);o.hb=o.hb||{};o
 else if(a.hca!=null){var nd2=new Date(HM.y,HM.m+1,0).getDate(),h2=hl().find(function(z){return z.id==a.hca}),ds=[],k2,all=true;for(k2=1;k2<=nd2;k2++)if(hs(h2,new Date(HM.y,HM.m,k2)))ds.push(k2);ds.forEach(function(k){if(!hd(new Date(HM.y,HM.m,k),a.hca))all=false});ds.forEach(function(k){var o=dyk(HM.y,HM.m,k);o.hb=o.hb||{};o.hb[a.hca]=all?0:1});save();hmo()}
 else if(a.hcr!=null){var dt2=new Date(HM.y,HM.m,+a.hcr),S=hl().filter(function(z){return hs(z,dt2)}),all2=S.every(function(z){return hd(dt2,z.id)}),o2=dyk(HM.y,HM.m,+a.hcr);o2.hb=o2.hb||{};S.forEach(function(z){o2.hb[z.id]=all2?0:1});save();hmo()}
 else if(t.id=="hmc"){document.getElementById("hmo").remove();if(document.getElementById("hm"))hmod();render()}});
-var TH=[["nat","Naturel","#7f8b8d","#c6b8a8"],["min","Minimal","#18181b","#e4e4e7"],["ros","Rose","#d96b8a","#ffc9d6"],["oce","Océan","#2b7fbf","#8fd0f0"],["sau","Sauge","#4f7a5f","#cfe0c8"],["nuit","Néon","#7c3aed","#22d3ee"]];
-function applyTh(){var k=DB.pref&&DB.pref.th,r=document.documentElement;if(!r)return;if(k&&k!="nat")r.dataset.th=k;else delete r.dataset.th}
+var TH=[["nat","Naturel","#7f8b8d","#c6b8a8"],["bru","Brume","#5f8f9a","#dfe9ec"],["cre","Crépuscule","#4a5f8f","#7d9fd0"],["sab","Sable","#9db7a3","#efe5d6"]];
+function applyTh(){var k=DB.pref&&DB.pref.th,r=document.documentElement;if(!r)return;if(k&&k!="nat"&&TH.some(function(t){return t[0]==k}))r.dataset.th=k;else delete r.dataset.th}
 function themeUI(){var c=(DB.pref&&DB.pref.th)||"nat";return '<div class="sub">Thème</div><div class="ths">'+TH.map(function(t){return '<button class="thb'+(c==t[0]?" on":"")+'" data-th="'+t[0]+'"><i style="background:'+t[2]+'"></i><i style="background:'+t[3]+'"></i><span>'+t[1]+'</span></button>'}).join("")+'</div>'}
 document.addEventListener("click",function(e){var k=e.target.closest&&e.target.closest("[data-th]");if(k&&k.dataset.th&&k.className.indexOf("thb")>=0){DB.pref=DB.pref||{};DB.pref.th=k.dataset.th;save();applyTh();setUI()}});
 var QD=["Un petit pas chaque jour mène loin.","Fais aujourd’hui ce que ton futur toi te remerciera d’avoir fait.","La régularité bat l’intensité.","Ce que tu répètes devient ce que tu es.","Commence là où tu es, avec ce que tu as.","Chaque journée est une page blanche.","Respire. Tu avances à ton rythme.","L’organisation d’aujourd’hui, la liberté de demain.","Un objectif sans plan reste un souhait.","Fais simple, fais maintenant.","Prends soin de ton corps, il est ta maison.","Les petites victoires comptent aussi.","Ne remets pas à demain ce qui peut te rendre fier ce soir.","Le calme est une force.","Aujourd’hui est une bonne occasion de bien faire."],SQI=Math.floor(Math.random()*15);
@@ -431,6 +442,9 @@ else if(a.qs!=null){SQI=+a.qs;qmod()}
 else if(a.qd!=null){qw().splice(+a.qd,1);save();qmod()}
 else if(a.qa!=null){var v=document.getElementById("qn2").value.trim();if(v){qw().push(v);save();qmod()}}
 else if(t.id=="cqc"){document.getElementById("cq").remove();render()}});
+document.addEventListener("click",function(e){if(e.target.id!="shr")return;var c=fbc();if(!c)return;var u=location.origin+location.pathname+"#cfg="+btoa(JSON.stringify(c)).replace(/\+/g,"-").replace(/\//g,"_");
+if(navigator.share)navigator.share({title:"Planner",text:"Installe mon planner : ouvre le lien, touche « Se connecter avec Google », et tes données sont synchronisées.",url:u}).catch(function(){});
+else{try{navigator.clipboard.writeText(u)}catch(er){}var i=document.getElementById("shu");i.style.display="block";i.value=u;syMsg("Lien prêt : copie-le et envoie-le.")}});
 function dayBud(){var o=bops(Y,M).filter(function(x){return x.d==SD}),s=bsum(o);
 return '<div class="bdc"><div class="h" style="margin-top:0">Budget du jour</div><div class="bf"><select id="bt"><option value="dep">Dépense</option><option value="rev">Revenu</option></select><select id="bc">'+copts("dep")+'</select><input id="ba" type="number" inputmode="decimal" placeholder="Montant (MAD)"><input id="bn" type="text" placeholder="Note"><button id="bad">Ajouter</button></div>'+o.map(function(x){return opRow(x,0)}).join("")+(o.length?'<div class="op"><span class="oc"><b>Total du jour</b></span><span><b class="rd">'+mad(s[1])+'</b>'+(s[0]?' <b class="gr">+'+mad(s[0])+'</b>':"")+'</span></div>':"")+'</div>'}
 function bud(){var nd=new Date(Y,M+1,0).getDate(),o=bops(Y,M),s=bsum(o),sp=cats(o),cur=(Y==now.getFullYear()&&M==now.getMonth()),el=cur?now.getDate():nd,pm=M?M-1:11,py=M?Y:Y-1,po=bops(py,pm),ps=bsum(po),pp=cats(po),pd={},bd=0,bv=0,d;
@@ -510,6 +524,7 @@ document.addEventListener("input",function(e){
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset.l&&V=="m"){var L=dy()[t.dataset.l],n=L.length-1;if(+t.dataset.i>=n-1)setTimeout(render,0)}});
 render();showLock();
 if(fbc()&&localStorage.getItem("pl-sync")=="1")fbInit().catch(function(){});
+try{var hh=location.hash;if(hh.indexOf("#cfg=")==0){var cf=JSON.parse(atob(hh.slice(5).replace(/-/g,"+").replace(/_/g,"/")));if(cf&&cf.apiKey&&cf.projectId){localStorage.setItem("pl-fbc",JSON.stringify(cf));history.replaceState(null,"",location.pathname+location.search);setTimeout(function(){setUI("Configuration reçue. Touche « Se connecter avec Google » pour synchroniser tes données.")},300)}}}catch(er){}
 </script>
 <script>
 async function doExport(){bkMsg("Préparation…");var name="planner-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",blob=new Blob([JSON.stringify({app:"planner",v:3,db:DB})],{type:"application/json"});
